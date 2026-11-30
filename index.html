@@ -834,6 +834,7 @@ Landscaping</textarea>
         </div>
         <input type="date" id="exp-date" class="form-input" style="flex:1;min-width:0">
       </div>
+      <input type="text" id="exp-note" maxlength="120" placeholder="Description (e.g. Canva subscription, Costco supplies)" class="form-input" style="width:100%;margin-bottom:8px">
       <button class="btn-primary" id="exp-save-btn" onclick="addExpense()" style="margin-top:0">+ Add Expense</button>
       <button class="btn-secondary hidden" id="exp-cancel-btn" onclick="cancelEditExpense()" style="margin-top:6px">Cancel editing</button>
       <div id="exp-bycat" style="margin-top:12px"></div>
@@ -2761,12 +2762,13 @@ function editExpense(id){
   expCat=e.cat||'other';expPerson=e.person||'';
   document.getElementById('exp-amount').value=e.amount;
   document.getElementById('exp-date').value=e.date;
+  document.getElementById('exp-note').value=e.note||'';
   renderExpCats();setExpEditUI();
   document.getElementById('exp-cats').scrollIntoView({behavior:'smooth',block:'center'});
   showToast('✏️ Editing — change it and tap Save');
 }
 function cancelEditExpense(){
-  editingExpId=null;document.getElementById('exp-amount').value='';
+  editingExpId=null;document.getElementById('exp-amount').value='';document.getElementById('exp-note').value='';
   setExpEditUI();renderFinance();
 }
 function pickExpPerson(n){expPerson=n;renderExpCats();}
@@ -2786,7 +2788,7 @@ function expLabel(e){return e.cat==='team'&&e.person?`👥 ${e.person}`:expCatLa
 function addExpense(){
   const amt=parseFloat(document.getElementById('exp-amount').value);
   const date=document.getElementById('exp-date').value;
-  const note='';
+  const note=(document.getElementById('exp-note').value||'').trim().slice(0,120);
   if(!amt||amt<=0){showToast('Type the amount 💲');return;}
   if(!date){showToast('Pick a date 📅');return;}
   if(expCat==='team'&&!expPerson){showToast('Who did you pay? Tap a name 👥');return;}
@@ -2797,7 +2799,7 @@ function addExpense(){
   else expenses.push(e);
   if(window.fbSave) fbSave('expenses', e.id, e);
   editingExpId=null;setExpEditUI();
-  document.getElementById('exp-amount').value='';
+  document.getElementById('exp-amount').value='';document.getElementById('exp-note').value='';
   showToast(wasEdit?`✅ Updated · ${money(e.amount)} · ${expLabel(e)}`:`💸 ${money(e.amount)} added · ${expLabel(e)}`);
   renderFinance();
 }
@@ -2806,7 +2808,7 @@ function deleteExpense(id){
   if(!confirm(`Delete ${money(e.amount)} · ${expLabel(e)}?`))return;
   expenses=expenses.filter(x=>String(x.id)!==String(id));
   if(window.fbDelete) fbDelete('expenses', id);
-  if(editingExpId===String(id)){editingExpId=null;setExpEditUI();document.getElementById('exp-amount').value='';}
+  if(editingExpId===String(id)){editingExpId=null;setExpEditUI();document.getElementById('exp-amount').value='';document.getElementById('exp-note').value='';}
   showToast('Expense deleted');
   renderFinance();
 }
