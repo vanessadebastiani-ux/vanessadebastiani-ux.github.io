@@ -1168,6 +1168,7 @@ let teamMembers=[
   {name:'Juliano',role:'Lead Cleaner',clockEnabled:false,clockIn:null,clockOut:null},
   {name:'Renata',role:'Cleaner',clockEnabled:true,clockIn:null,clockOut:null},
   {name:'Nara',role:'Cleaner',clockEnabled:false,clockIn:null,clockOut:null},
+  {name:'Viviane',role:'Cleaner',clockEnabled:false,clockIn:null,clockOut:null},
   {name:'Vanessa (Owner)',role:'Owner',clockEnabled:false,clockIn:null,clockOut:null}
 ];
 
@@ -1908,7 +1909,7 @@ function selRec(r){
 }
 
 // ============ ADD JOB ============
-let teamMembersLocal=['Juliano','Renata','Nara','Vanessa (Owner)'];
+let teamMembersLocal=['Juliano','Renata','Nara','Viviane','Vanessa (Owner)'];
 function renderTeamChips(){
   const el=document.getElementById('team-chips');if(!el)return;
   el.innerHTML=teamMembersLocal.map(m=>`<div class="team-chip ${selectedTeam.includes(m)?'selected':''}" onclick="toggleTeam('${m}')">${selectedTeam.includes(m)?'✓ ':''} ${m}</div>`).join('');
@@ -2745,7 +2746,7 @@ const EXP_CATS=[
   {id:'other',l:'📦 Other'}
 ];
 let expCat='gas';
-const PAY_PEOPLE=['Renata','Nara'];
+const PAY_PEOPLE=['Renata','Nara','Viviane'];
 let expPerson='';
 let editingExpId=null;
 let finExpOpen=false,finClientsOpen=false;
@@ -2874,7 +2875,7 @@ function renderExpenses(ms,paid,revenue){
   return total;
 }
 
-const FIN_TEAM=['Renata','Nara'];
+const FIN_TEAM=['Renata','Nara','Viviane'];
 let finTeamOpen={};
 function toggleFinTeam(n){finTeamOpen[n]=!finTeamOpen[n];renderFinance();}
 function renderFinanceTeam(mJobs){
